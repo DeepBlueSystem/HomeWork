@@ -31,17 +31,16 @@ def do_get():
     # Answerer by :
     elif cmd == 'toPrikWif':
         
-        return 
+        return
 
-    # 3、私钥转普通公钥 | Convert private key to uncompressed public key
-    # Answerer by 
+        # hongwuzhang
+        # 3、私钥转普通公钥 | Convert private key to uncompressed public key
     elif cmd == 'toPubk':
-        return 
-
+        return byc.privtopub(prik)
+    # hongwuzhang
     # 4、私钥转压缩公钥 | Convert private key to compressed public key
-    # Answerer by 
     elif cmd == 'toPubkComp':
-        return 
+        return byc.compress(byc.privtopub(prik))
 
     # 5、私钥转公钥哈希 (RIPEMD160) | Convert private key to public key hash
     # Answerer by 
