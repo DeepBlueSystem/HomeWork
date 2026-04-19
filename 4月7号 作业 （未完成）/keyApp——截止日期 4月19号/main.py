@@ -59,7 +59,6 @@ def do_get():
     if not prik:
         return "❌ 错误：私钥不能为空！"
 
-<<<<<<< HEAD
     try:
         # 1 压缩私钥
         # Answerer by Mr.Feng Fu:
@@ -71,32 +70,15 @@ def do_get():
         elif cmd == 'toPrikWif':
             return byc.encode_privkey(prik, 'wif')
 
-        # 3 私钥转普通公钥
-        # Answerer by : Zhang Hongwu
-        elif cmd == 'toPubk':
-            return byc.privkey_to_pubkey(prik)
-=======
-    # 2、私钥转 WIF 格式 | Convert private key to WIF format
-    # Answerer by :
-    elif cmd == 'toPrikWif':
-        
-        return
-
-        # hongwuzhang
         # 3、私钥转普通公钥 | Convert private key to uncompressed public key
-    elif cmd == 'toPubk':
-        return byc.privtopub(prik)
-    # hongwuzhang
-    # 4、私钥转压缩公钥 | Convert private key to compressed public key
-    elif cmd == 'toPubkComp':
-        return byc.compress(byc.privtopub(prik))
->>>>>>> 1b9a7b8911652ccc32f2dca4f030e29459ede4bb
-
-        # 4 私钥转压缩公钥
-        # Answerer by : Shao Yingfang
+        elif cmd == 'toPubk':
+            return byc.privtopub(prik)
+        # hongwuzhang
+        # 4、私钥转压缩公钥 | Convert private key to compressed public key
         elif cmd == 'toPubkComp':
-            comp_prik = prik + '01'
-            return byc.privkey_to_pubkey(comp_prik)
+            return byc.compress(byc.privtopub(prik))
+
+
 
         # 5 私钥转公钥哈希
         # Answerer by : Feng Fu
